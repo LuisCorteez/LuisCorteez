@@ -3,92 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV · Terminal Futurista</title>
+  <title>CV · Tu Nombre</title>
   <meta name="description" content="Currículum interactivo futurista">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Fondo animado de partículas -->
+  <!-- Fondo animado que reacciona al mouse -->
   <canvas id="particles"></canvas>
-  <div class="scanlines"></div>
   <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="scanlines"></div>
 
   <!-- Pantalla de arranque -->
-  <div id="boot" class="boot">
-    <pre id="bootText"></pre>
-  </div>
+  <div id="boot" class="boot"><pre id="bootText"></pre></div>
 
-  <!-- Navegación -->
-  <nav class="nav">
-    <span class="nav-logo">&lt;CV/&gt;</span>
-    <ul>
-      <li><a href="#perfil">Perfil</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experiencia">Experiencia</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#terminal">Terminal</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-    <button id="themeBtn" class="theme-btn" title="Cambiar color">◐</button>
-  </nav>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="perfil">
-      <div class="avatar-ring">
-        <div class="avatar" id="avatar"></div>
-      </div>
+  <div class="app">
+    <!-- ===== PERFIL (izquierda) ===== -->
+    <aside class="profile panel">
+      <div class="avatar-ring"><div class="avatar" id="avatar"></div></div>
       <h1 class="glitch" id="name" data-text=""></h1>
       <h2 class="typed"><span id="typed"></span><span class="caret">|</span></h2>
-      <p class="about reveal" id="about"></p>
-      <div class="stats reveal" id="stats"></div>
-      <a href="#contacto" class="btn-neon">Iniciar contacto ▸</a>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <h3 class="section-title"><span>01</span> // Habilidades</h3>
-      <div class="skills-grid" id="skillsGrid"></div>
-      <div class="tags reveal" id="tags"></div>
-    </section>
-
-    <!-- EXPERIENCIA -->
-    <section id="experiencia">
-      <h3 class="section-title"><span>02</span> // Experiencia</h3>
-      <div class="timeline" id="timeline"></div>
-    </section>
-
-    <!-- PROYECTOS -->
-    <section id="proyectos">
-      <h3 class="section-title"><span>03</span> // Proyectos</h3>
-      <div class="projects" id="projects"></div>
-    </section>
-
-    <!-- TERMINAL INTERACTIVA -->
-    <section id="terminal">
-      <h3 class="section-title"><span>04</span> // Terminal</h3>
-      <div class="term reveal">
-        <div class="term-bar"><i></i><i></i><i></i><span>visitante@cv:~</span></div>
-        <div class="term-body" id="termBody"></div>
-        <div class="term-input">
-          <span class="prompt">visitante@cv:~$</span>
-          <input id="termInput" autocomplete="off" spellcheck="false" placeholder="escribe 'ayuda'">
-        </div>
+      <p class="about" id="about"></p>
+      <div class="stats" id="stats"></div>
+      <ul class="contact" id="contact"></ul>
+      <div class="profile-foot">
+        <button id="themeBtn" class="theme-btn" title="Cambiar color">◐ Tema</button>
+        <span id="clock"></span>
       </div>
-    </section>
+    </aside>
 
-    <!-- CONTACTO -->
-    <section id="contacto">
-      <h3 class="section-title"><span>05</span> // Contacto</h3>
-      <div class="contact reveal" id="contact"></div>
-    </section>
-  </main>
+    <!-- ===== CONTENIDO (derecha) ===== -->
+    <main class="content panel">
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="skills"><span>01</span> Skills</button>
+        <button class="tab" data-tab="experiencia"><span>02</span> Experiencia</button>
+        <button class="tab" data-tab="proyectos"><span>03</span> Proyectos</button>
+        <button class="tab" data-tab="terminal"><span>04</span> Terminal</button>
+      </nav>
 
-  <footer>
-    <p>Servido desde una Raspberry Pi · <span id="clock"></span></p>
-  </footer>
+      <div class="views">
+        <section class="view active" id="view-skills">
+          <div class="skills-grid" id="skillsGrid"></div>
+          <div class="tags" id="tags"></div>
+        </section>
+
+        <section class="view" id="view-experiencia">
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <section class="view" id="view-proyectos">
+          <div class="projects" id="projects"></div>
+        </section>
+
+        <section class="view" id="view-terminal">
+          <div class="term">
+            <div class="term-bar"><i></i><i></i><i></i><span>visitante@cv:~</span></div>
+            <div class="term-body" id="termBody"></div>
+            <div class="term-input">
+              <span class="prompt">visitante@cv:~$</span>
+              <input id="termInput" autocomplete="off" spellcheck="false" placeholder="escribe 'ayuda'">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="hint">← → cambia de sección · 1-4 acceso directo</div>
+    </main>
+  </div>
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
