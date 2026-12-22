@@ -122,8 +122,8 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
 }
 .theme-btn:hover { background: var(--ink); color: var(--bg); }
 .perfil h1 {
-  font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 3.6vw, 3.6rem);
-  line-height: 1.02; letter-spacing: -.02em; margin-top: auto;
+  font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.4vw, 2.5rem);
+  line-height: 1.05; letter-spacing: -.02em; margin-top: auto;
 }
 .titulo { margin-top: .6rem; font-size: 1.02em; font-weight: 500; }
 .typed { font-family: var(--mono); font-size: .82em; color: var(--muted); margin-top: .35rem; min-height: 1.4em; }
@@ -173,6 +173,8 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
 .exp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
 .exp-head h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5em; }
 .company { font-family: var(--mono); font-size: .8em; letter-spacing: .08em; }
+.places { font-size: .85em; color: var(--muted); margin-top: .25rem; white-space: pre; }
+.places::before { content: "◎ "; }
 #v-bom .exp .bullets { columns: 2; column-gap: 2rem; display: block; }
 #v-bom .exp .bullets li { break-inside: avoid; margin-bottom: .45rem; }
 .bec { grid-area: bec; } .hps { grid-area: hps; }
@@ -222,7 +224,7 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
   .tile { padding: 1rem 1.15rem; }
   .perfil { padding: 1.2rem 1.4rem; }
   .mono-mark { width: 42px; height: 42px; }
-  .perfil h1 { font-size: clamp(2rem, 6.2vh, 3rem); }
+  .perfil h1 { font-size: clamp(1.6rem, 4.4vh, 2.2rem); }
   .about { font-size: .88em; line-height: 1.5; margin-top: .7rem; }
   .stats { margin-top: .8rem; padding-top: .7rem; }
   .stat b { font-size: 1.6em; }
@@ -597,7 +599,7 @@ const TEC = {
 
   // Versión corta para "Sobre mí"
   sobreMi:
-    "Emprendedor en Naranjos, Veracruz. Combino la administración de mi tienda de abarrotes " +
+    "Tengo 31 años y vivo en Naranjos, Veracruz. Soy emprendedor: combino la administración de mi tienda de abarrotes " +
     "con el desarrollo de soluciones tecnológicas sobre servidores propios: apps web, " +
     "automatizaciones con n8n e IA, integraciones con Google Sheets y dispositivos IoT. " +
     "Uso IA para generar código; yo defino los requerimientos, integro, despliego, aseguro y depuro.",
@@ -699,7 +701,8 @@ const TEC = {
   ],
 
   contacto: [
-    { tipo: "Ubicación", valor: "Naranjos, Veracruz, México", link: null },
+    { tipo: "Edad", valor: "31 años", link: null },
+    { tipo: "Vivo en", valor: "Naranjos, Veracruz, México", link: null },
     { tipo: "Proyecto",  valor: "naranjos.org", link: "https://naranjos.org" }
   ]
 };
@@ -721,9 +724,9 @@ const BOMBEO = {
   ],
 
   sobreMi:
-    "Operador de campo con 5 años en SLB en sistemas de bombeo para hidrocarburos. " +
-    "Instalo equipos de Bombeo Electrocentrífugo Sumergido (BEC) y monitoreo, manipulo, " +
-    "doy mantenimiento y configuro equipos HPS, en operaciones offshore, en plataformas y en tierra.",
+    "Tengo 31 años y vivo en Naranjos, Veracruz. Trabajé 5 años en SLB como operador de campo en sistemas de bombeo para hidrocarburos, en Villahermosa, Ciudad del Carmen y Paraíso. " +
+    "Instalé equipos de Bombeo Electrocentrífugo Sumergido (BEC) y monitoreé, manipulé, " +
+    "di mantenimiento y configuré equipos HPS, en operaciones offshore, en plataformas y en tierra.",
 
   // valor: número (se anima) o texto corto
   stats: [
@@ -737,8 +740,9 @@ const BOMBEO = {
     empresa: "SLB",
     periodo: "Oct 2021 — Nov 2026",
     duracion: "5 años",
+    lugares: ["Villahermosa, Tab.", "Ciudad del Carmen, Camp.", "Paraíso, Tab."],
     puntos: [
-      "Instalé en campo equipos BEC como operador, en pozos offshore, en plataformas y en tierra.",
+      "Instalé en campo equipos BEC como operador, en pozos offshore, en plataformas y en tierra, en Villahermosa, Ciudad del Carmen y Paraíso.",
       "Realicé empalmes, conexiones a variadores de frecuencia (VSD) y la configuración del VSD para el arranque de los equipos.",
       "Monitoreé, manipulé y di mantenimiento a equipos HPS, incluida su configuración en VSD.",
       "Tramité permisos de trabajo para las actividades en campo."
@@ -795,7 +799,8 @@ const BOMBEO = {
   ],
 
   contacto: [
-    { tipo: "Ubicación", valor: "Naranjos, Veracruz, México", link: null }
+    { tipo: "Edad", valor: "31 años", link: null },
+    { tipo: "Vivo en", valor: "Naranjos, Veracruz, México", link: null }
   ]
 };
 
@@ -819,7 +824,7 @@ function perfil(root, D) {
       </nav>
       <button class="theme-btn" title="Modo claro / oscuro">◐</button>
     </div>
-    <h1>${esc(D.nombre).replace(" ", "<br>")}</h1>
+    <h1>${esc(D.nombre)}</h1>
     <p class="titulo">${esc(D.titulo)}</p>
     <p class="typed"><span class="typed-txt"></span><span class="caret">_</span></p>
     <p class="about">${esc(D.sobreMi)}</p>
@@ -859,7 +864,8 @@ function renderBom() {
   perfil(root, D);
   const x = D.experiencia;
   $(".exp", root).innerHTML = `<div class="label"><span>Experiencia</span><span>${esc(x.periodo)} · ${esc(x.duracion)}</span></div>
-    <div class="exp-head"><h3>${esc(x.puesto)}</h3><span class="company">${esc(x.empresa)}</span></div>${bullets(x.puntos)}`;
+    <div class="exp-head"><h3>${esc(x.puesto)}</h3><span class="company">${esc(x.empresa)}</span></div>
+    ${x.lugares ? `<p class="places">${x.lugares.map(esc).join("  ·  ")}</p>` : ""}${bullets(x.puntos)}`;
   const sys = (d, n) => `<div class="label"><span>Sistema 0${n}</span></div><h3>${esc(d.titulo)}</h3><p class="sub">${esc(d.sub)}</p>
     <ul class="checks">${d.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
   $(".bec", root).innerHTML = sys(D.bec, 1);
