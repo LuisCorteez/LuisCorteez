@@ -74,8 +74,7 @@ body {
   position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
   color: var(--ink); opacity: 0; transition: opacity .8s;
 }
-body.bombeo .art { opacity: .42; }
-body.bombeo .tile { backdrop-filter: none; background: color-mix(in srgb, var(--bg) 82%, transparent); }
+body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
 
 /* ---------- Vistas ---------- */
 .view { display: none; }
@@ -94,7 +93,7 @@ body.bombeo .tile { backdrop-filter: none; background: color-mix(in srgb, var(--
 .tile {
   background: var(--tile); border: 1px solid var(--line); border-radius: 16px;
   padding: 1.2rem 1.35rem; min-height: 0; overflow: hidden; position: relative;
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   animation: in .55s both; animation-delay: calc(var(--i, 0) * 60ms);
 }
 @keyframes in { from { opacity: 0; transform: translateY(12px); } }
@@ -273,7 +272,7 @@ body.bombeo .tile { backdrop-filter: none; background: color-mix(in srgb, var(--
 <div class="spot" id="spot"></div>
 
 <!-- Dibujo de fondo (vista Bombeo): plataforma offshore y bomba HPS -->
-<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"
+<svg class="art art-bom" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"
      fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
   <defs><clipPath id="mar"><rect x="900" y="600" width="700" height="300"/></clipPath></defs>
 
@@ -405,6 +404,155 @@ body.bombeo .tile { backdrop-filter: none; background: color-mix(in srgb, var(--
       <text x="612" y="682">HPS · BOMBA MULTIETAPA</text>
       <text x="880" y="548" opacity=".7">DESCARGA</text>
     </g>
+  </g>
+</svg>
+
+<!-- Dibujo de fondo (vista Tecnología): servidores, Raspberry Pi, ESP32, nube y flujo n8n -->
+<svg class="art art-tec" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"
+     fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+
+  <!-- ===== Capa lejana: nube y flujo n8n ===== -->
+  <g class="layer" data-depth="9">
+    <!-- Nube con túnel HTTPS -->
+    <path d="M1180 282 C1148 282 1146 240 1184 238 C1188 200 1240 194 1256 220 C1272 184 1342 184 1352 226 C1398 216 1424 258 1396 282 Z"/>
+    <rect x="1276" y="244" width="26" height="20" rx="3"/>
+    <path d="M1281 244 L1281 236 A8 8 0 0 1 1297 236 L1297 244"/>
+    <path d="M1289 252 L1289 257"/>
+    <text x="1184" y="306">TÚNEL HTTPS</text>
+
+    <!-- Flujo n8n -->
+    <text x="1060" y="410">FLUJO n8n</text>
+    <rect x="1060" y="430" width="92" height="44" rx="9"/>
+    <rect x="1205" y="392" width="92" height="44" rx="9"/>
+    <rect x="1205" y="470" width="92" height="44" rx="9"/>
+    <rect x="1350" y="430" width="92" height="44" rx="9"/>
+    <rect x="1478" y="430" width="92" height="44" rx="9"/>
+    <text x="1072" y="456">WEBHOOK</text>
+    <text x="1232" y="418">IA</text>
+    <text x="1222" y="496">SHEETS</text>
+    <text x="1365" y="456">MONGO</text>
+    <text x="1488" y="456">WHATSAPP</text>
+    <path d="M1152 452 C1180 452 1178 414 1205 414 M1152 452 C1180 452 1178 492 1205 492 M1297 414 C1325 414 1322 452 1350 452 M1297 492 C1325 492 1322 452 1350 452 M1442 452 L1478 452" opacity=".6"/>
+    <path class="flow" d="M1152 452 C1180 452 1178 414 1205 414 M1152 452 C1180 452 1178 492 1205 492 M1297 414 C1325 414 1322 452 1350 452 M1297 492 C1325 492 1322 452 1350 452 M1442 452 L1478 452"/>
+    <circle cx="1060" cy="452" r="4" fill="currentColor"><animate attributeName="r" values="3;6;3" dur="1.6s" repeatCount="indefinite"/></circle>
+    <!-- Nube → flujo -->
+    <path class="flow" d="M1240 284 C1230 340 1120 360 1106 430"/>
+  </g>
+
+  <!-- ===== Capa media: ESP32, sensor y laptop ===== -->
+  <g class="layer" data-depth="4">
+    <path d="M0 858 L1600 858" opacity=".7"/>
+    <path d="M60 872 L180 872 M420 874 L560 874 M900 872 L1040 872 M1300 874 L1420 874" opacity=".4"/>
+
+    <!-- ESP32 -->
+    <rect x="930" y="790" width="74" height="44" rx="3"/>
+    <path d="M936 790 L936 780 L946 780 L946 790 M946 784 L956 784 L956 790 M956 780 L966 780 L966 790"/>
+    <rect x="952" y="802" width="30" height="22"/>
+    <path d="M934 834 L1000 834" stroke-dasharray="2 4"/>
+    <path d="M940 834 L940 858 M994 834 L994 858"/>
+    <g>
+      <path d="M948 768 A16 16 0 0 1 972 768"/>
+      <path d="M940 760 A27 27 0 0 1 980 760"/>
+      <path d="M932 752 A38 38 0 0 1 988 752"/>
+      <animate attributeName="opacity" values=".15;1;.15" dur="1.8s" repeatCount="indefinite"/>
+    </g>
+    <!-- Sensor (termómetro) -->
+    <rect x="1040" y="770" width="14" height="60" rx="7"/>
+    <circle cx="1047" cy="838" r="11"/>
+    <path d="M1047 830 L1047 790" stroke-width="3">
+      <animate attributeName="d" values="M1047 830 L1047 800;M1047 830 L1047 786;M1047 830 L1047 800" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M1004 812 C1020 812 1022 838 1036 838" stroke-dasharray="3 3"/>
+    <text x="930" y="726">ESP32 · SENSORES</text>
+    <!-- ESP32 → nube -->
+    <path class="flow" d="M960 742 C990 600 1120 330 1186 282"/>
+
+    <!-- Laptop escribiendo código -->
+    <rect x="626" y="700" width="210" height="134" rx="7"/>
+    <rect x="636" y="710" width="190" height="112" rx="3"/>
+      <path d="M642 722 L742 722" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;.25;.85;1" dur="7s" begin="0s" repeatCount="indefinite"/></path>
+      <path d="M654 736 L790 736" stroke-dasharray="136" stroke-dashoffset="136"><animate attributeName="stroke-dashoffset" values="136;0;0;136" keyTimes="0;.25;.85;1" dur="7s" begin="0.6s" repeatCount="indefinite"/></path>
+      <path d="M654 750 L730 750" stroke-dasharray="76" stroke-dashoffset="76"><animate attributeName="stroke-dashoffset" values="76;0;0;76" keyTimes="0;.25;.85;1" dur="7s" begin="1.2s" repeatCount="indefinite"/></path>
+      <path d="M666 764 L806 764" stroke-dasharray="140" stroke-dashoffset="140"><animate attributeName="stroke-dashoffset" values="140;0;0;140" keyTimes="0;.25;.85;1" dur="7s" begin="1.8s" repeatCount="indefinite"/></path>
+      <path d="M666 778 L756 778" stroke-dasharray="90" stroke-dashoffset="90"><animate attributeName="stroke-dashoffset" values="90;0;0;90" keyTimes="0;.25;.85;1" dur="7s" begin="2.4s" repeatCount="indefinite"/></path>
+      <path d="M654 792 L770 792" stroke-dasharray="116" stroke-dashoffset="116"><animate attributeName="stroke-dashoffset" values="116;0;0;116" keyTimes="0;.25;.85;1" dur="7s" begin="3.0s" repeatCount="indefinite"/></path>
+      <path d="M642 806 L700 806" stroke-dasharray="58" stroke-dashoffset="58"><animate attributeName="stroke-dashoffset" values="58;0;0;58" keyTimes="0;.25;.85;1" dur="7s" begin="3.6s" repeatCount="indefinite"/></path>
+    <path d="M606 834 L856 834 L872 852 L590 852 Z"/>
+    <path d="M700 843 L762 843"/>
+  </g>
+
+  <!-- ===== Capa cercana: rack de servidores y Raspberry Pi ===== -->
+  <g class="layer" data-depth="-7">
+    <!-- Rack -->
+    <rect x="110" y="500" width="200" height="358" rx="4"/>
+    <path d="M110 518 L310 518 M110 840 L310 840"/>
+      <rect x="124" y="530" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="544" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="1.1s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="544" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="0.7s" repeatCount="indefinite"/></circle>
+      <path d="M166 538 L182 538 M166 550 L182 550"/>
+      <path d="M200 539 L284 539 M200 544 L284 544 M200 549 L284 549" opacity=".5"/>
+      <rect x="124" y="566" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="580" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="1.7s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="580" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="1.3s" repeatCount="indefinite"/></circle>
+      <path d="M166 574 L182 574 M166 586 L182 586"/>
+      <path d="M200 575 L284 575 M200 580 L284 580 M200 585 L284 585" opacity=".5"/>
+      <rect x="124" y="602" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="616" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="0.8s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="616" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="2.1s" repeatCount="indefinite"/></circle>
+      <path d="M166 610 L182 610 M166 622 L182 622"/>
+      <path d="M200 611 L284 611 M200 616 L284 616 M200 621 L284 621" opacity=".5"/>
+      <rect x="124" y="638" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="652" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="2.3s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="652" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="0.9s" repeatCount="indefinite"/></circle>
+      <path d="M166 646 L182 646 M166 658 L182 658"/>
+      <path d="M200 647 L284 647 M200 652 L284 652 M200 657 L284 657" opacity=".5"/>
+      <rect x="124" y="674" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="688" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="1.4s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="688" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="1.6s" repeatCount="indefinite"/></circle>
+      <path d="M166 682 L182 682 M166 694 L182 694"/>
+      <path d="M200 683 L284 683 M200 688 L284 688 M200 693 L284 693" opacity=".5"/>
+      <rect x="124" y="710" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="724" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="0.9s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="724" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="1.1s" repeatCount="indefinite"/></circle>
+      <path d="M166 718 L182 718 M166 730 L182 730"/>
+      <path d="M200 719 L284 719 M200 724 L284 724 M200 729 L284 729" opacity=".5"/>
+      <rect x="124" y="746" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="760" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="1.9s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="760" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="0.6s" repeatCount="indefinite"/></circle>
+      <path d="M166 754 L182 754 M166 766 L182 766"/>
+      <path d="M200 755 L284 755 M200 760 L284 760 M200 765 L284 765" opacity=".5"/>
+      <rect x="124" y="782" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="796" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="1.2s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="796" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="1.8s" repeatCount="indefinite"/></circle>
+      <path d="M166 790 L182 790 M166 802 L182 802"/>
+      <path d="M200 791 L284 791 M200 796 L284 796 M200 801 L284 801" opacity=".5"/>
+      <rect x="124" y="818" width="172" height="28" rx="2"/>
+      <circle cx="138" cy="832" r="2.6" fill="currentColor"><animate attributeName="opacity" values="1;.15;1" dur="1.1s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="832" r="2.6" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="0.7s" repeatCount="indefinite"/></circle>
+      <path d="M166 826 L182 826 M166 838 L182 838"/>
+      <path d="M200 827 L284 827 M200 832 L284 832 M200 837 L284 837" opacity=".5"/>
+    <path d="M310 540 C330 540 330 600 352 600" opacity=".6"/>
+    <path d="M310 560 C340 560 340 620 360 620" opacity=".6"/>
+    <path d="M150 480 L150 500 M270 480 L270 500" opacity=".6"/>
+    <path d="M110 470 L130 470 L130 488 L110 488" opacity=".5"/>
+    <text x="114" y="458">SERVIDOR · DOCKER</text>
+    <!-- Rack → nube -->
+    <path class="flow" d="M312 530 C560 420 900 300 1176 262"/>
+
+    <!-- Raspberry Pi (vista superior) -->
+    <rect x="370" y="742" width="200" height="116" rx="8"/>
+    <circle cx="382" cy="754" r="4"/><circle cx="558" cy="754" r="4"/><circle cx="382" cy="846" r="4"/><circle cx="558" cy="846" r="4"/>
+    <path d="M400 752 L540 752 M400 760 L540 760" stroke-dasharray="3 4"/>
+    <rect x="430" y="784" width="40" height="40" rx="2"/>
+    <rect x="438" y="792" width="24" height="24"/>
+    <rect x="486" y="790" width="26" height="30" rx="2"/>
+    <rect x="552" y="776" width="30" height="22"/>
+    <rect x="552" y="804" width="30" height="22"/>
+    <rect x="552" y="832" width="30" height="22"/>
+    <circle cx="390" cy="830" r="3" fill="currentColor"><animate attributeName="opacity" values="1;.1;1" dur=".9s" repeatCount="indefinite"/></circle>
+    <circle cx="402" cy="830" r="3" fill="currentColor"><animate attributeName="opacity" values=".2;1;.2" dur="2.2s" repeatCount="indefinite"/></circle>
+    <path d="M370 802 L356 802 L356 820 L370 820"/>
+    <text x="372" y="728">RASPBERRY PI</text>
   </g>
 </svg>
 
