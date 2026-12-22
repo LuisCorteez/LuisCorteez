@@ -123,14 +123,14 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
 .theme-btn:hover { background: var(--ink); color: var(--bg); }
 .perfil h1 {
   font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.4vw, 2.5rem);
-  line-height: 1.05; letter-spacing: -.02em; margin-top: auto;
+  line-height: 1.05; letter-spacing: -.02em; margin-top: 1.4rem;
 }
 .titulo { margin-top: .6rem; font-size: 1.02em; font-weight: 500; }
 .typed { font-family: var(--mono); font-size: .82em; color: var(--muted); margin-top: .35rem; min-height: 1.4em; }
 .caret { animation: blink 1s infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .about { color: var(--muted); line-height: 1.65; margin-top: 1rem; font-size: .95em; max-width: 46ch; }
-.stats { display: flex; gap: 2rem; margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.stats { display: flex; gap: 2rem; margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--line); }
 .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2em; line-height: 1; }
 .stat b.txt { font-size: 1.5em; }
 .stat span { font-size: .72em; color: var(--muted); }
@@ -226,7 +226,8 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
   .mono-mark { width: 42px; height: 42px; }
   .perfil h1 { font-size: clamp(1.6rem, 4.4vh, 2.2rem); }
   .about { font-size: .88em; line-height: 1.5; margin-top: .7rem; }
-  .stats { margin-top: .8rem; padding-top: .7rem; }
+  .stats { padding-top: .7rem; }
+  .perfil h1 { margin-top: 1rem; }
   .stat b { font-size: 1.6em; }
   .stat b.txt { font-size: 1.3em; }
   .contact { margin-top: .7rem; }
@@ -254,6 +255,7 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
   .project { min-height: 170px; }
   #v-bom .exp .bullets { columns: 1; }
   .perfil h1 { margin-top: 1.4rem; }
+  .stats { margin-top: 1.3rem; }
 }
 @media (max-width: 560px) {
   #v-tec { grid-template-columns: 1fr; grid-template-areas: "perfil" "p0" "p1" "p2" "p3" "exp" "skills"; }
