@@ -109,13 +109,29 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
   flex: 0 0 auto; width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--line-strong);
   display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.2em;
 }
-.switch { display: flex; border: 1px solid var(--line-strong); border-radius: 22px; padding: 3px; gap: 2px; }
-.switch button {
-  background: none; border: none; border-radius: 18px; padding: .35rem .85rem; cursor: pointer;
-  font-size: .82em; color: var(--muted); white-space: nowrap; transition: .25s;
+.switch {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  margin-top: 1.1rem; padding: 4px; border: 1px solid var(--line-strong); border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
 }
-.switch button:hover { color: var(--ink); }
-.switch button.on { background: var(--ink); color: var(--bg); }
+.switch .slider {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 6px);
+  background: var(--ink); border-radius: 10px; transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.switch.right .slider { transform: translateX(calc(100% + 4px)); }
+.switch button {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: .7rem; text-align: left;
+  background: none; border: none; border-radius: 10px; padding: .65rem .85rem; cursor: pointer;
+  color: var(--ink); transition: color .35s;
+}
+.switch button svg { flex: 0 0 auto; width: 26px; height: 26px; }
+.switch button b { display: block; font-weight: 600; font-size: 1em; line-height: 1.15; }
+.switch button small { display: block; font-size: .72em; color: var(--muted); margin-top: .1rem; transition: color .35s; }
+.switch button.on { color: var(--bg); }
+.switch button.on small { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.switch button:not(.on):hover { background: var(--line); }
+.switch-label { font-family: var(--mono); font-size: .7em; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .theme-btn {
   flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: none;
   border: 1px solid var(--line-strong); cursor: pointer;
@@ -123,7 +139,7 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
 .theme-btn:hover { background: var(--ink); color: var(--bg); }
 .perfil h1 {
   font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.4vw, 2.5rem);
-  line-height: 1.05; letter-spacing: -.02em; margin-top: 1.4rem;
+  line-height: 1.05; letter-spacing: -.02em; margin-top: 1.2rem;
 }
 .titulo { margin-top: .6rem; font-size: 1.02em; font-weight: 500; }
 .typed { font-family: var(--mono); font-size: .82em; color: var(--muted); margin-top: .35rem; min-height: 1.4em; }
@@ -261,8 +277,8 @@ body:not(.bombeo) .art-tec, body.bombeo .art-bom { opacity: .42; }
   #v-tec { grid-template-columns: 1fr; grid-template-areas: "perfil" "p0" "p1" "p2" "p3" "exp" "skills"; }
   #v-bom { grid-template-columns: 1fr; grid-template-areas: "perfil" "exp" "bec" "hps" "cursos" "equipo"; }
   .skills-list, .bec .checks, .equipo, .cursos-list { grid-template-columns: 1fr; }
-  .perfil-top { flex-wrap: wrap; }
-  .switch { order: 3; width: 100%; justify-content: center; }
+  .switch button { padding: .6rem .6rem; gap: .5rem; }
+  .switch button small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .art animate, .art animateTransform { display: none; } }
 @media print {
@@ -820,12 +836,20 @@ function perfil(root, D) {
   $(".perfil", root).innerHTML = `
     <div class="perfil-top">
       <div class="mono-mark">${esc(D.iniciales)}</div>
-      <nav class="switch">
-        <button data-go="tecnologia">Tecnología</button>
-        <button data-go="bombeo">Bombeo BEC · HPS</button>
-      </nav>
+      <span class="switch-label">Elige un CV ↓</span>
       <button class="theme-btn" title="Modo claro / oscuro">◐</button>
     </div>
+    <nav class="switch">
+      <span class="slider"></span>
+      <button data-go="tecnologia">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="18" height="6" rx="1.5"/><rect x="4" y="10" width="18" height="6" rx="1.5"/><rect x="4" y="17" width="18" height="6" rx="1.5"/><circle cx="8" cy="6" r=".8" fill="currentColor"/><circle cx="8" cy="13" r=".8" fill="currentColor"/><circle cx="8" cy="20" r=".8" fill="currentColor"/><path d="M12 6h6M12 13h6M12 20h6"/></svg>
+        <span><b>Tecnología</b><small>Web · automatización · IoT</small></span>
+      </button>
+      <button data-go="bombeo">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 23h20"/><path d="M6 23l3-12h8l3 12"/><path d="M7.5 17h11M8.5 14h9"/><path d="M11 11l1.5-7h1l1.5 7"/><path d="M5 11h16"/><path d="M19 11c1-2 2.5-2.5 2-5"/></svg>
+        <span><b>Bombeo BEC · HPS</b><small>Hidrocarburos · offshore · land</small></span>
+      </button>
+    </nav>
     <h1>${esc(D.nombre)}</h1>
     <p class="titulo">${esc(D.titulo)}</p>
     <p class="typed"><span class="typed-txt"></span><span class="caret">_</span></p>
@@ -883,6 +907,7 @@ function show(name) {
   if (name !== "bombeo") name = "tecnologia";
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.dataset.view === name));
   document.querySelectorAll(".switch button").forEach((b) => b.classList.toggle("on", b.dataset.go === name));
+  document.querySelectorAll(".switch").forEach((sw) => sw.classList.toggle("right", name === "bombeo"));
   document.body.classList.toggle("bombeo", name === "bombeo");
   document.title = name === "bombeo" ? `${BOMBEO.nombre} · Sistemas de bombeo BEC y HPS` : `${TEC.nombre} · CV`;
   if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
